@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Globe Oil RP</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0b0b0b;
+    color:white;
+}
+
+/* HEADER STYLE */
+header{
+    text-align:center;
+    padding:70px 20px;
+    background:linear-gradient(135deg,#7a0000,#d91c1c);
+}
+
+header h1{
+    font-size:3.5rem;
+}
+
+header p{
+    color:#ddd;
+}
+
+/* PAGES */
+.page{
+    display:none;
+    max-width:1100px;
+    margin:auto;
+    padding:25px;
+}
+
+.active{
+    display:block;
+}
+
+/* CARD */
+.card{
+    background:#161616;
+    padding:25px;
+    border-radius:20px;
+    margin-top:20px;
+    border:1px solid #2d2d2d;
+}
+
+/* CHOIX */
+.choix{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+.type{
+    flex:1;
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:.3s;
+}
+
+.type:hover{
+    transform:translateY(-5px);
+    border:2px solid #ff2e2e;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#222;
+    color:white;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.product{
+    background:#1b1b1b;
+    padding:20px;
+    border-radius:12px;
+}
+
+.price{
+    color:#4ade80;
+    font-weight:bold;
+}
+
+/* TOTAL */
+.total{
+    text-align:center;
+    font-size:2rem;
+    color:#4ade80;
+    margin-top:20px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:12px;
+    background:#d91c1c;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+button:hover{
+    background:#ff2e2e;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<header>
+    <h1>🛢️ GLOBE OIL</h1>
+    <p>Los Santos Energy Distribution</p>
+</header>
+
+<div class="card">
+
+    <h2>📜 Règlement RP</h2>
+
+    <p style="color:#bbb;line-height:1.8;margin-top:10px;">
+        ✔ Paiement à la livraison obligatoire<br>
+        ✔ Livraison en zone dangereuse possible refusée<br>
+        ✔ Toute fausse commande = blacklist<br>
+        ✔ pour toute usurpation d'indentité = blacklist<br>
+        ✔ livraison en moins de 72h<br>
+        ✔ assurez vous d'avoir les fonds nécessaires avant de valider votre commande<br>
+        ✔absolument aucun remboursement ne sera effactué en cas de litige ou non respect du règlement<br>
+        ✔ En cas de doute n'hesitez pas a ouvrir un ticket direction<br>
+        ✔ globe oil se réserve me droit de refuser une commande sans justification<br>
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>Choisis ton statut</h2>
+
+    <div class="choix">
+
+        <div class="type" onclick="openPage('citoyen')">
+            👤<br><br>
+            Citoyen<br>
+            <span style="color:#4ade80;">100$/U</span>
+        </div>
+
+        <div class="type" onclick="openPage('entreprise')">
+            🏢<br><br>
+            Entreprise / Famille<br>
+            <span style="color:#4ade80;">70$/U</span>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- CITOYEN -->
+<div id="citoyen" class="page">
+
+<div class="card">
+<h2>Commande Citoyen</h2>
+
+<input id="prenom" placeholder="Prénom">
+<input id="nom" placeholder="Nom">
+<input id="tel" placeholder="Téléphone">
+
+<label>
+<input type="checkbox" id="livraison"> Livraison (+1$/U)
+</label>
+
+</div>
+
+<div class="card">
+
+<h3>Produits</h3>
+
+<div class="products">
+
+<div class="product">
+Essence
+<input type="number" class="cqty" value="0">
+</div>
+
+<div class="product">
+Diesel
+<input type="number" class="cqty" value="0">
+</div>
+
+<div class="product">
+Kérosène
+<input type="number" class="cqty" value="0">
+</div>
+
+</div>
+
+</div>
+
+<div class="total">
+Total : <span id="ctotal">0</span>$
+</div>
+
+<button onclick="send('citoyen')">Envoyer commande</button>
+
+</div>
+
+<!-- ENTREPRISE -->
+<div id="entreprise" class="page">
+
+<div class="card">
+<h2>Commande Entreprise / Famille</h2>
+
+<input id="ent" placeholder="Entreprise / Famille">
+<input id="grade" placeholder="Grade">
+<input id="prenomE" placeholder="Prénom">
+<input id="nomE" placeholder="Nom">
+<input id="telE" placeholder="Téléphone">
+
+<label>
+<input type="checkbox" id="livE"> Livraison (+1$/U)
+</label>
+
+</div>
+
+<div class="card">
+
+<h3>Produits</h3>
+
+<div class="products">
+
+<div class="product">
+Essence
+<input type="number" class="eqty" value="0">
+</div>
+
+<div class="product">
+Diesel
+<input type="number" class="eqty" value="0">
+</div>
+
+<div class="product">
+Kérosène
+<input type="number" class="eqty" value="0">
+</div>
+
+</div>
+
+</div>
+
+<div class="total">
+Total : <span id="etotal">0</span>$
+</div>
+
+<button onclick="send('entreprise')">Envoyer commande</button>
+
+</div>
+
+<script>
+
+const WEBHOOK_CITOYEN = "https://discord.com/api/webhooks/1515096605500641352/CK2bwG8ZhCDunq96hFcfmKA-k8A63Yi6EPqYfJBqjJC3J_yXHCMTSIDn2RGbDvUneUsz";
+const WEBHOOK_ENTREPRISE = "https://discord.com/api/webhooks/1515103495777292468/l2oaNlAN0pS-B73qzi9g1Jh3J40XmFd98TNzruExfLl3BN9dHXcYyLDBDPscnHAWARbG";
+
+function openPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* CITOYEN CALC */
+document.querySelectorAll('.cqty').forEach(i=>{
+i.addEventListener('input',()=>{
+let price = document.getElementById('livraison').checked ? 101 : 100;
+let total = 0;
+document.querySelectorAll('.cqty').forEach(x=>{
+total += (parseInt(x.value)||0)*price;
+});
+document.getElementById('ctotal').innerText = total;
+});
+});
+
+document.getElementById('livraison').addEventListener('change',()=>{
+document.querySelectorAll('.cqty')[0].dispatchEvent(new Event('input'));
+});
+
+/* ENTREPRISE CALC */
+document.querySelectorAll('.eqty').forEach(i=>{
+i.addEventListener('input',()=>{
+let price = document.getElementById('livE').checked ? 71 : 70;
+let total = 0;
+document.querySelectorAll('.eqty').forEach(x=>{
+total += (parseInt(x.value)||0)*price;
+});
+document.getElementById('etotal').innerText = total;
+});
+});
+
+document.getElementById('livE').addEventListener('change',()=>{
+document.querySelectorAll('.eqty')[0].dispatchEvent(new Event('input'));
+});
+
+async function send(type){
+
+let webhook = type==="citoyen"?WEBHOOK_CITOYEN:WEBHOOK_ENTREPRISE;
+
+let fields=[];
+
+if(type==="citoyen"){
+
+fields=[
+{name:"Prénom",value:prenom.value},
+{name:"Nom",value:nom.value},
+{name:"Téléphone",value:tel.value},
+{name:"Livraison",value:livraison.checked?"Oui":"Non"},
+{name:"Essence",value:document.querySelectorAll('.cqty')[0].value||"0"},
+{name:"Diesel",value:document.querySelectorAll('.cqty')[1].value||"0"},
+{name:"Kérosène",value:document.querySelectorAll('.cqty')[2].value||"0"},
+{name:"Total",value:ctotal.innerText+"$"}
+];
+
+}else{
+
+fields=[
+{name:"Entreprise",value:ent.value},
+{name:"Grade",value:grade.value},
+{name:"Prénom",value:prenomE.value},
+{name:"Nom",value:nomE.value},
+{name:"Téléphone",value:telE.value},
+{name:"Livraison",value:livE.checked?"Oui":"Non"},
+{name:"Essence",value:document.querySelectorAll('.eqty')[0].value||"0"},
+{name:"Diesel",value:document.querySelectorAll('.eqty')[1].value||"0"},
+{name:"Kérosène",value:document.querySelectorAll('.eqty')[2].value||"0"},
+{name:"Total",value:etotal.innerText+"$"}
+];
+
+}
+
+await fetch(webhook,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+embeds:[{
+title:"🛢️ Globe Oil RP Commande",
+color:16711680,
+fields:fields,
+timestamp:new Date()
+}]
+})
+});
+
+alert("Commande envoyée !");
+}
+
+</script>
+
+</body>
+</html>
